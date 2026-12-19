@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#dce5f1">
+  <title>SilverNote — Buku Catatan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://apis.google.com/js/api.js" async defer></script>
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-mark">SN</div>
+    <div class="loading-title">SilverNote</div>
+    <div class="loading-subtitle">Buku catatan pribadi</div>
+    <div class="loading-track"><span></span></div>
+    <div class="loading-caption">Menyiapkan ruang catatan…</div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">RUANG PRIBADI</div>
+        <h1 id="greeting">Catatan</h1>
+      </div>
+      <button id="newNoteTop" class="icon-button" aria-label="Buat catatan baru">＋</button>
+    </header>
+
+    <main>
+      <section id="notesPage" class="page active">
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Cari catatan…" autocomplete="off"></div>
+        <div class="section-heading"><h2>Catatan saya</h2><span id="noteCount" class="muted">0 catatan</span></div>
+        <div id="notesGrid" class="notes-grid"></div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">▤</div><h3>Belum ada catatan</h3>
+          <p>Mulai tulis ide, tugas, atau hal pentingmu.</p>
+          <button id="emptyNew" class="primary-button">＋ Buat catatan</button>
+        </div>
+      </section>
+
+      <section id="editorPage" class="page">
+        <div class="editor-toolbar">
+          <button id="backToNotes" class="soft-button">← Kembali</button>
+          <div class="toolbar-actions">
+            <button id="shareNote" class="soft-button">↗ Bagikan</button>
+            <button id="deleteNote" class="soft-button danger-text">Hapus</button>
+          </div>
+        </div>
+        <div class="editor-card">
+          <input id="noteTitle" class="title-input" placeholder="Judul catatan" maxlength="180">
+          <div class="editor-meta"><span id="saveStatus">Tersimpan di perangkat</span><span id="updatedAt"></span></div>
+          <textarea id="noteBody" class="body-input" placeholder="Mulai menulis di sini…"></textarea>
+          <div id="imagePreview" class="image-preview"></div>
+          <div class="editor-bottom">
+            <label class="soft-button upload-button">＋ Tambah foto<input id="imagePicker" type="file" accept="image/*" multiple hidden></label>
+            <div class="format-controls">
+              <select id="fontPicker" aria-label="Jenis huruf">
+                <option value="Inter">Inter</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option>
+                <option value="Times New Roman">Times New Roman</option><option value="Verdana">Verdana</option>
+                <option value="Trebuchet MS">Trebuchet MS</option><option value="Courier New">Courier New</option>
+              </select>
+              <select id="fontSizePicker" aria-label="Ukuran teks">
+                <option value="14">Kecil</option><option value="16" selected>Normal</option><option value="18">Besar</option><option value="22">Sangat besar</option><option value="28">Judul</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="editor-tip">Catatan tersimpan otomatis. Login Google untuk menyinkronkan ke Google Drive.</p>
+      </section>
+
+      <section id="accountPage" class="page">
+        <div class="panel account-panel">
+          <div class="profile-circle" id="profileInitial">S</div>
+          <h2 id="accountName">Akun pengguna</h2><p id="accountEmail" class="muted">Belum login</p>
+          <div id="googleSignIn" class="google-signin"></div>
+          <button id="signOut" class="soft-button hidden">Keluar dari Google</button>
+          <div id="driveStatus" class="status-note">Catatan saat ini disimpan di perangkat ini.</div>
+        </div>
+        <div class="panel settings-panel">
+          <h3>Preferensi</h3>
+          <label class="setting-row"><span>Ukuran teks default</span><select id="defaultSize"><option value="14">Kecil</option><option value="16" selected>Normal</option><option value="18">Besar</option><option value="22">Sangat besar</option></select></label>
+          <label class="setting-row"><span>Jenis huruf default</span><select id="defaultFont"><option>Inter</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option><option>Trebuchet MS</option><option>Courier New</option></select></label>
+        </div>
+      </section>
+
+      <section id="creditsPage" class="page">
+        <div class="panel credits-hero"><div class="loading-mark small-mark">SN</div><h2>SilverNote</h2><p>Buku catatan sederhana dengan tampilan silver blue.</p></div>
+        <div class="panel credits-list">
+          <div class="credit-row"><span>Owner</span><strong>ByannZ</strong></div>
+          <a class="credit-row link-row" id="officialChannel" target="_blank" rel="noopener"><span>Saluran Official</span><strong>Buka saluran ↗</strong></a>
+          <a class="credit-row link-row" id="ownerInstagram" target="_blank" rel="noopener"><span>Instagram Owner</span><strong>Buka Instagram ↗</strong></a>
+          <div class="credit-row"><span>Versi</span><strong>1.0.0</strong></div>
+        </div>
+      </section>
+
+      <section id="sharedPage" class="page">
+        <div class="editor-toolbar"><a href="./" class="soft-button">← SilverNote</a><span class="shared-label">CATATAN DIBAGIKAN</span></div>
+        <article class="shared-card"><h1 id="sharedTitle">Memuat catatan…</h1><p id="sharedDate" class="muted"></p><div id="sharedBody" class="shared-body"></div><div id="sharedImages" class="image-preview"></div></article>
+        <p id="sharedError" class="muted"></p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-item selected" data-page="notesPage"><span>▤</span><small>Catatan</small></button>
+      <button class="nav-item" data-page="accountPage"><span>◉</span><small>Account</small></button>
+      <button class="nav-item" data-page="creditsPage"><span>ⓘ</span><small>Credits</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="settings.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
